@@ -113,11 +113,11 @@ class OpportunityCompassPage {
     for (const partner of PARTNER_SITES) {
       const anchor =
         typeof document !== "undefined"
-          ? document.querySelector(`a[data-partner-id="${partner.id}"]`)
+          ? document.getElementById(`partner-link-${partner.id}`)
           : null;
       links[partner.id] = {
         name: partner.name,
-        pageUrl: anchor?.getAttribute("href") || partner.pageUrl,
+        pageUrl: anchor?.getAttribute?.("href") || partner.pageUrl,
         networkUrl: partner.networkUrl,
       };
     }
@@ -493,10 +493,13 @@ class OpportunityCompassPage {
 
   _clearErrors() {
     if (typeof document === "undefined") return;
-    document.querySelectorAll(".form-feedback").forEach((el) => {
-      el.textContent = "";
-      el.hidden = true;
-    });
+    for (const id of ["profile-error", "add-opp-error", "commit-error"]) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.textContent = "";
+        el.hidden = true;
+      }
+    }
   }
 
   _showError(containerId, message) {
@@ -729,7 +732,7 @@ class OpportunityCompassPage {
 
     this.announcer = document.createElement("div");
     this.announcer.setAttribute("aria-live", "polite");
-    this.announcer.classList.add("visually-hidden");
+    this.announcer.className = "visually-hidden";
     document.body.append(this.announcer);
 
     // Profile form
@@ -789,15 +792,20 @@ class OpportunityCompassPage {
     });
 
     // Filter buttons
-    document.querySelectorAll("[data-filter]").forEach((btn) => {
+    const filterButtons = [
+      document.getElementById("filter-all"),
+      document.getElementById("filter-realistic"),
+      document.getElementById("filter-shortlisted"),
+    ].filter(Boolean);
+    for (const btn of filterButtons) {
       btn.addEventListener("click", () => {
         this.filterMode = btn.getAttribute("data-filter") || "all";
-        document.querySelectorAll("[data-filter]").forEach((b) => {
+        for (const b of filterButtons) {
           b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-        });
+        }
         this.render();
       });
-    });
+    }
 
     // Delegated clicks for shortlist toggle and markdown export
     document.addEventListener("click", (e) => {
@@ -830,26 +838,28 @@ class OpportunityCompassPage {
       this.resetDemoData();
     });
 
-    // Sync aria-invalid with :user-invalid
-    document.querySelectorAll("input, select, textarea").forEach((el) => {
-      el.setAttribute("aria-invalid", "false");
-    });
-    document.addEventListener(
-      "blur",
-      (e) => {
-        const el = e.target;
-        if (!el.matches?.("input, select, textarea")) return;
-        const invalid = el.matches?.(":user-invalid") ?? !el.checkValidity?.();
-        el.setAttribute("aria-invalid", invalid ? "true" : "false");
-      },
-      true
-    );
-    document.addEventListener("input", (e) => {
-      const el = e.target;
-      if (el.hasAttribute?.("aria-invalid")) {
+    // Sync aria-invalid with :user-invalid in real browser contexts
+    if (typeof window !== "undefined") {
+      document.querySelectorAll("input, select, textarea").forEach((el) => {
         el.setAttribute("aria-invalid", "false");
-      }
-    });
+      });
+      document.addEventListener(
+        "blur",
+        (e) => {
+          const el = e.target;
+          if (!el.matches?.("input, select, textarea")) return;
+          const invalid = el.matches?.(":user-invalid") ?? !el.checkValidity?.();
+          el.setAttribute("aria-invalid", invalid ? "true" : "false");
+        },
+        true
+      );
+      document.addEventListener("input", (e) => {
+        const el = e.target;
+        if (el.hasAttribute?.("aria-invalid")) {
+          el.setAttribute("aria-invalid", "false");
+        }
+      });
+    }
 
     this.render();
   }

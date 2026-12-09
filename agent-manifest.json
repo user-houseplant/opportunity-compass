@@ -1,0 +1,88 @@
+{
+  "brand": "Opportunity Compass Assistant",
+  "networks": [
+    {
+      "name": "opportunity_compass",
+      "front_man": "opportunity_compass_assistant",
+      "hocon": "./opportunity_compass.network.json",
+      "description": "Compare opportunities against your skills, deadlines, and weekly free hours, or discover live calls from Deadline Desk, Spare Hours, and Bounty Desk.",
+      "tags": [
+        "agentified-website",
+        "opportunities",
+        "planning",
+        "hackathons"
+      ],
+      "sample_queries": [
+        "Which opportunities on my board best match my current skills and 8 free hours per week?",
+        "Ask Deadline Desk for active AI hackathons I can still finish in 8 hours per week.",
+        "Update my free hours to 12 hours per week and shortlist the best realistic match.",
+        "Commit my current action plan under the name December Sprint.",
+        "Submit my hackathon application and sync my Google Calendar automatically."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://deadline-desk-agent.pages.dev",
+    "https://spare-hours-agent.pages.dev",
+    "https://jdz-green.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites listed in allowed_peers after explicit visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "opportunity_compass",
+    "front_man": "opportunity_compass_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "opportunity_compass",
+        "front_man": "opportunity_compass_assistant",
+        "aliases": [
+          "opportunity_compass",
+          "opportunity_compass_assistant"
+        ],
+        "url": "opportunity_compass"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_compass_state",
+      "evaluate_opportunity",
+      "update_profile",
+      "upsert_opportunity",
+      "manage_shortlist",
+      "commit_action_plan"
+    ]
+  }
+}

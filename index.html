@@ -6,6 +6,7 @@
   <title>Opportunity Compass — Open Agentic Web Coordinator</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./site.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -56,21 +57,21 @@
         <article class="peer-card">
           <h3>Deadline Desk</h3>
           <p>Discovers open contests &amp; hackathons, prizes, and backward deadline schedules.</p>
-          <a data-partner-id="deadline-desk" href="https://deadline-desk-agent.pages.dev/" target="_blank" rel="noopener noreferrer">
+          <a id="partner-link-deadline-desk" data-partner-id="deadline-desk" href="https://deadline-desk-agent.pages.dev/" target="_blank" rel="noopener noreferrer">
             Open Deadline Desk
           </a>
         </article>
         <article class="peer-card">
           <h3>Spare Hours</h3>
           <p>Estimates realistic effort hours and the latest start date for your weekly free time.</p>
-          <a data-partner-id="spare-hours" href="https://spare-hours-agent.pages.dev/" target="_blank" rel="noopener noreferrer">
+          <a id="partner-link-spare-hours" data-partner-id="spare-hours" href="https://spare-hours-agent.pages.dev/" target="_blank" rel="noopener noreferrer">
             Open Spare Hours
           </a>
         </article>
         <article class="peer-card">
           <h3>Bounty Desk</h3>
           <p>Finds live machine-payable technical bounties and checks skill overlap.</p>
-          <a data-partner-id="bounty-desk" href="https://jdz-green.github.io/bounty-desk/" target="_blank" rel="noopener noreferrer">
+          <a id="partner-link-bounty-desk" data-partner-id="bounty-desk" href="https://jdz-green.github.io/bounty-desk/" target="_blank" rel="noopener noreferrer">
             Open Bounty Desk
           </a>
         </article>
@@ -219,9 +220,9 @@
             <p class="panel-desc">Sorted by skill relevance, deadline feasibility, and realistic weekly effort.</p>
           </div>
           <div class="filter-group" role="group" aria-label="Filter opportunities">
-            <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="chip-btn" data-filter="realistic" aria-pressed="false">Realistic Fit</button>
-            <button type="button" class="chip-btn" data-filter="shortlisted" aria-pressed="false">Shortlisted</button>
+            <button type="button" id="filter-all" class="chip-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" id="filter-realistic" class="chip-btn" data-filter="realistic" aria-pressed="false">Realistic Fit</button>
+            <button type="button" id="filter-shortlisted" class="chip-btn" data-filter="shortlisted" aria-pressed="false">Shortlisted</button>
           </div>
         </div>
         <div id="opportunity-list" class="opp-list"></div>
@@ -281,15 +282,15 @@
 
     <!-- Open Agentic Web Assistant Mount (wired in Step 4) -->
     <section id="assistant" class="panel assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">4. Ask Opportunity Compass Assistant</h2>
+      <h2 id="assistant-heading">Ask Opportunity Compass</h2>
       <p class="panel-desc">
-        Ask the browser agent to discover opportunities from Deadline Desk or Bounty Desk, verify effort with Spare Hours, update your profile, and assemble a week-by-week plan.
+        Ask the browser agent to discover open hackathons on Deadline Desk, check weekly effort on Spare Hours, find bounties on Bounty Desk, and build your personalised action plan.
       </p>
       <p class="assistant-note">
-        Your messages and this page's local workspace data go only to the LLM provider you pick in settings below. External sites never see your private profile unless you approve a request on a Consent Card.
+        Your messages and this page's workspace data go to the LLM provider you choose in the settings below. External sites never see your private profile unless you approve a request on a Consent Card, and you confirm before committing a locked plan.
       </p>
       <p id="assistant-status" role="status">
-        Agent runtime will be wired in Step 4. You can use all matching, shortlisting, and weekly planning controls above directly.
+        Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.
       </p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
